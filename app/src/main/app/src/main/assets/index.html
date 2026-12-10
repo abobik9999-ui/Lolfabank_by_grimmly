@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e21d35">
+<title>Лольфа Банк — ДЕМО</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f7;
+    color: #242424;
+    padding-bottom: 85px;
+}
+
+.header {
+    background: #e21d35;
+    color: white;
+    padding: 22px 20px 28px;
+    border-radius: 0 0 27px 27px;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid white;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.demo {
+    font-size: 10px;
+    font-weight: bold;
+    border: 1px solid rgba(255,255,255,.7);
+    padding: 6px 9px;
+    border-radius: 9px;
+}
+
+.greeting {
+    margin-top: 27px;
+    font-size: 14px;
+    opacity: .9;
+}
+
+.balance-card {
+    margin: 17px 15px 15px;
+    background: linear-gradient(135deg, #ed263e, #c90e2d);
+    color: white;
+    border-radius: 24px;
+    padding: 24px 21px;
+    box-shadow: 0 9px 22px rgba(190,15,42,.18);
+}
+
+.balance-label {
+    font-size: 14px;
+    opacity: .9;
+}
+
+.balance {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.balance-edit-wrap {
+    padding: 0 18px;
+    margin-bottom: 25px;
+}
+
+.balance-edit {
+    width: 100%;
+    background: white;
+    color: #e21d35;
+    border: none;
+    border-radius: 16px;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.balance-edit:active,
+.add-button:active {
+    transform: scale(.98);
+}
+
+.section {
+    padding: 5px 18px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.action {
+    background: white;
+    border-radius: 19px;
+    padding: 15px 5px;
+    text-align: center;
+    font-size: 11px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.035);
+}
+
+.action-icon {
+    width: 44px;
+    height: 44px;
+    background: #fff0f2;
+    color: #e21d35;
+    border-radius: 16px;
+    margin: 0 auto 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.filter {
+    border: none;
+    background: white;
+    color: #555;
+    padding: 10px 16px;
+    border-radius: 22px;
+    font-size: 12px;
+}
+
+.filter.active {
+    background: #e21d35;
+    color: white;
+}
+
+.transaction {
+    background: white;
+    border-radius: 17px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 11px;
+    box-shadow: 0 2px 9px rgba(0,0,0,.025);
+}
+
+.trans-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 16px;
+    background: #fff0f2;
+    color: #e21d35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.trans-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.trans-name {
+    font-weight: bold;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.trans-category {
+    color: #888;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.trans-right {
+    text-align: right;
+}
+
+.trans-amount {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.plus {
+    color: #159b63;
+}
+
+.minus {
+    color: #222;
+}
+
+.trans-date {
+    color: #999;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.trans-buttons {
+    display: flex;
+    gap: 5px;
+    margin-top: 7px;
+}
+
+.trans-buttons button {
+    border: none;
+    background: #f4f4f5;
+    color: #555;
+    padding: 6px 7px;
+    border-radius: 8px;
+    font-size: 10px;
+}
+
+.add-button {
+    width: 100%;
+    border: none;
+    background: #e21d35;
+    color: white;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 15px 0 25px;
+}
+
+.empty {
+    background: white;
+    padding: 25px;
+    border-radius: 17px;
+    color: #999;
+    text-align: center;
+    font-size: 13px;
+}
+
+.demo-note {
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+    padding: 15px;
+    line-height: 1.6;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 72px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: 3px;
+}
+
+.nav-item {
+    color: #929292;
+    text-align: center;
+    font-size: 10px;
+    cursor: pointer;
+    flex: 1;
+}
+
+.nav-item span {
+    display: block;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.nav-item.active {
+    color: #e21d35;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="top">
+        <div class="logo">
+            <div class="logo-icon">Л</div>
+            Лольфа Банк
+        </div>
+        <div class="demo">ДЕМО</div>
+    </div>
+    <div class="greeting">Добро пожаловать!</div>
+</div>
+
+<div class="balance-card">
+    <div class="balance-label">Мой баланс</div>
+    <div class="balance" id="balance">7 047,89 ₽</div>
+</div>
+
+<div class="balance-edit-wrap">
+    <button class="balance-edit" onclick="editBalance()">
+        ✎ &nbsp; Изменить баланс
+    </button>
+</div>
+
+<div class="section">
+
+    <div class="section-title">Быстрые действия</div>
+
+    <div class="actions">
+        <div class="action">
+            <div class="action-icon">↗</div>
+            Переводы
+        </div>
+        <div class="action">
+            <div class="action-icon">＋</div>
+            Пополнение
+        </div>
+        <div class="action">
+            <div class="action-icon">▤</div>
+            История
+        </div>
+        <div class="action">
+            <div class="action-icon">•••</div>
+            Ещё
+        </div>
+    </div>
+
+    <div class="section-title">История операций</div>
+
+    <div class="filters">
+        <button class="filter active" onclick="setFilter('all',this)">Все</button>
+        <button class="filter" onclick="setFilter('plus',this)">Пополнения</button>
+        <button class="filter" onclick="setFilter('minus',this)">Списания</button>
+    </div>
+
+    <div id="transactions"></div>
+
+    <button class="add-button" onclick="addTransaction()">
+        ＋ Добавить операцию
+    </button>
+
+</div>
+
+<div class="demo-note">
+    Лольфа Банк — демонстрационное приложение.<br>
+    Не является настоящим банковским сервисом.
+</div>
+
+<div class="bottom-nav">
+    <div class="nav-item active"><span>⌂</span>Главная</div>
+    <div class="nav-item"><span>▤</span>История</div>
+    <div class="nav-item"><span>⇄</span>Платежи</div>
+    <div class="nav-item"><span>♡</span>Выгода</div>
+    <div class="nav-item"><span>☏</span>Чаты</div>
+</div>
+
+<script>
+const defaultBalance = 7047.89;
+
+let balance = Number(localStorage.getItem("lolfa_balance"));
+if (!Number.isFinite(balance)) balance = defaultBalance;
+
+let transactions = [];
+
+try {
+    transactions = JSON.parse(
+        localStorage.getItem("lolfa_transactions") || "[]"
+    );
+    if (!Array.isArray(transactions)) transactions = [];
+} catch (e) {
+    transactions = [];
+}
+
+let currentFilter = "all";
+
+function saveData() {
+    localStorage.setItem("lolfa_balance", String(balance));
+    localStorage.setItem(
+        "lolfa_transactions",
+        JSON.stringify(transactions)
+    );
+}
+
+function money(value) {
+    return Math.abs(value).toLocaleString("ru-RU", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }) + " ₽";
+}
+
+function showBalance() {
+    document.getElementById("balance").textContent =
+        balance.toLocaleString("ru-RU", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }) + " ₽";
+}
+
+function editBalance() {
+    const value = prompt("Введите новый баланс:", balance.toFixed(2));
+    if (value === null) return;
+
+    const parsed = Number(value.replace(",", "."));
+
+    if (!Number.isFinite(parsed) || parsed < 0) {
+        alert("Введите корректную сумму.");
+        return;
+    }
+
+    balance = parsed;
+    saveData();
+    showBalance();
+}
+
+function setFilter(filter, button) {
+    currentFilter = filter;
+
+    document.querySelectorAll(".filter").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderTransactions();
+}
+
+function addTransaction() {
+    const name = prompt("Название операции:");
+    if (!name || !name.trim()) return;
+
+    const amountText = prompt("Сумма операции:");
+    if (amountText === null) return;
+
+    const amount = Number(amountText.replace(",", "."));
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Введите корректную сумму.");
+        return;
+    }
+
+    const type = prompt(
+        "Тип операции: + для пополнения или - для списания",
+        "-"
+    );
+
+    if (type === null) return;
+
+    const isPlus = type.trim() === "+";
+    const category = prompt("Категория операции:", "Покупки") || "Операция";
+
+    transactions.unshift({
+        id: Date.now(),
+        name: name.trim(),
+        amount: amount,
+        type: isPlus ? "plus" : "minus",
+        category: category,
+        date: new Date().toLocaleDateString("ru-RU")
+    });
+
+    balance += isPlus ? amount : -amount;
+
+    saveData();
+    showBalance();
+    renderTransactions();
+}
+
+function editTransaction(id) {
+    const item = transactions.find(t => t.id === id);
+    if (!item) return;
+
+    const name = prompt("Название операции:", item.name);
+    if (name === null) return;
+
+    const amountText = prompt("Сумма операции:", String(item.amount));
+    if (amountText === null) return;
+
+    const amount = Number(amountText.replace(",", "."));
+
+    if (!name.trim() || !Number.isFinite(amount) || amount <= 0) {
+        alert("Проверьте название и сумму.");
+        return;
+    }
+
+    const oldEffect = item.type === "plus" ? item.amount : -item.amount;
+    const newEffect = item.type === "plus" ? amount : -amount;
+
+    balance += newEffect - oldEffect;
+
+    item.name = name.trim();
+    item.amount = amount;
+
+    saveData();
+    showBalance();
+    renderTransactions();
+}
+
+function deleteTransaction(id) {
+    const index = transactions.findIndex(t => t.id === id);
+    if (index < 0) return;
+
+    if (!confirm("Удалить эту операцию?")) return;
+
+    const item = transactions[index];
+
+    balance -= item.type === "plus" ? item.amount : -item.amount;
+
+    transactions.splice(index, 1);
+
+    saveData();
+    showBalance();
+    renderTransactions();
+}
+
+function renderTransactions() {
+    const container = document.getElementById("transactions");
+    container.innerHTML = "";
+
+    const filtered = transactions.filter(item =>
+        currentFilter === "all" || item.type === currentFilter
+    );
+
+    if (filtered.length === 0) {
+        container.innerHTML =
+            '<div class="empty">Операций пока нет</div>';
+        return;
+    }
+
+    filtered.forEach(item => {
+        const element = document.createElement("div");
+        element.className = "transaction";
+
+        const icon = document.createElement("div");
+        icon.className = "trans-icon";
+        icon.textContent = item.type === "plus" ? "＋" : "−";
+
+        const info = document.createElement("div");
+        info.className = "trans-info";
+
+        const name = document.createElement("div");
+        name.className = "trans-name";
+        name.textContent = item.name;
+
+        const category = document.createElement("div");
+        category.className = "trans-category";
+        category.textContent = item.category || "Операция";
+
+        info.append(name, category);
+
+        const right = document.createElement("div");
+        right.className = "trans-right";
+
+        const amount = document.createElement("div");
+        amount.className = "trans-amount " +
+            (item.type === "plus" ? "plus" : "minus");
+
+        amount.textContent =
+            (item.type === "plus" ? "+" : "−") + money(item.amount);
+
+        const date = document.createElement("div");
+        date.className = "trans-date";
+        date.textContent = item.date || "";
+
+        const buttons = document.createElement("div");
+        buttons.className = "trans-buttons";
+
+        const edit = document.createElement("button");
+        edit.textContent = "Изменить";
+        edit.onclick = () => editTransaction(item.id);
+
+        const remove = document.createElement("button");
+        remove.textContent = "Удалить";
+        remove.onclick = () => deleteTransaction(item.id);
+
+        buttons.append(edit, remove);
+        right.append(amount, date, buttons);
+        element.append(icon, info, right);
+
+        container.appendChild(element);
+    });
+}
+
+showBalance();
+renderTransactions();
+</script>
+
+</body>
+</html>
